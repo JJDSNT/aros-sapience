@@ -38,3 +38,11 @@ Before implementation, define acceptance tests, dependencies, platform profile a
 | S25 | Qualification | Version/API/ABI/architecture matrix, integrated acceptance tests and evidence-based release gates. |
 
 See release-engineering.md, distribution.md, compatibility.md and integration-testing.md. All proposed, not implementation authorization.
+
+## Shared HTTP infrastructure research
+
+| ID | Owner | Scope |
+|---|---|---|
+| S26 | Cross-cutting | Evaluate an optional native http.library for reusable HTTP client/server and incremental HTTP/SSE transport across Cognition, Agency, Flow and MCP. Audit existing AROS HTTP implementations and MCP transport first; evaluate reuse, TLS integration, bounded buffering, backpressure, cancellation, connection lifecycle and platform costs. Keep protocol semantics outside the transport library. |
+
+http.library is a candidate, not an approved new repository, ABI or implementation. Prefer existing maintained infrastructure where adequate. Native APIs must remain independent of HTTP. Coordinate with existing WebSocket and shared TLS research; do not make HTTP a mandatory Sapience dependency.
