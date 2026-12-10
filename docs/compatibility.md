@@ -1,0 +1,5 @@
+# Compatibility (proposed)
+
+Maintain a release-specific matrix for component version/commit, public API/ABI revision, architecture, AROS ABI, toolchain, dependencies, capabilities, security profile and test evidence. Distinguish supported, experimental, unsupported and untested; never infer compatibility from compilation or architecture name alone. Current component ABIs remain experimental where documented.
+
+Candidate targets: hosted x86-64, native x86-64, i386, m68k and ARM, subject to available SDKs and test benches. Hosted results do not qualify native targets. Verify library loading, vector/header compatibility, structure sizes, alignment, endianness, lifecycle, protocol subset and optional dependency availability. Record entropy/TLS limitations and gateway requirements explicitly. Validate combinations, not only individual versions. Stable promotion requires all mandatory profile cells to pass; optional failures exclude the feature or profile with explicit notes. No actual matrix entries are asserted by this specification.
