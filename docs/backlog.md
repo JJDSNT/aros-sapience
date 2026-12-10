@@ -28,3 +28,13 @@ All IDs are coordination records, not GitHub issues or implementation authorizat
 | S22 | Ecosystem | Future aros-skills catalog: AROS development/system, ARexx, CAMD, ARDA, ComfyUI, RunPod and Cine Toaster; independent packages. |
 
 Before implementation, define acceptance tests, dependencies, platform profile and explicit exclusions. Preserve deferred items rather than silently deleting them.
+
+## Suite distribution extension
+
+| ID | Owner | Scope |
+|---|---|---|
+| S23 | Integration | Independent component releases, pinned manifest, artifact provenance, nightly/stable CI/CD, SBOM and approval. |
+| S24 | Distribution | Profile packages, SDK aggregation, installation, upgrades and rollback; optional NodeGraph. |
+| S25 | Qualification | Version/API/ABI/architecture matrix, integrated acceptance tests and evidence-based release gates. |
+
+See release-engineering.md, distribution.md, compatibility.md and integration-testing.md. All proposed, not implementation authorization.
