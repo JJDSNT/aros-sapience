@@ -28,8 +28,12 @@ All proposed features require implementation and qualification. No protocol conf
 
 ## Scope tracking
 
-- [Backlog (S01–S22)](docs/backlog.md)
+- [Backlog (S01–S25)](docs/backlog.md)
 - [Traceability](docs/traceability.md)
 - [Research references](docs/references.md)
 - [Architecture decision records](docs/adr/README.md)
 - [Agent continuity context](AI_context/current_state.md)
+
+## Integration and distribution (proposed)
+
+Sapience will coordinate independently versioned component releases without becoming a required runtime. See [release engineering](docs/release-engineering.md), [distribution](docs/distribution.md), [compatibility](docs/compatibility.md) and [integration testing](docs/integration-testing.md). Optional [NodeGraph](https://github.com/JJDSNT/aros-nodegraph) remains independent. No pipeline is implemented yet.
