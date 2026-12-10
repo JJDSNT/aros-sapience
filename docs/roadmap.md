@@ -20,3 +20,7 @@ This is a coordination document, not authorization to change existing delivery p
 7. Consider repository/library renames only with explicit migration plans and compatibility review.
 
 Open decisions: stable ABI, shared transport reuse, tensor interchange, graph serialization, persistent store, service identities, platform limits, protocol versions and conformance tests. No new common runtime dependency is mandated.
+
+## Suite release track (proposed)
+
+After component acceptance evidence is available, specify pinned manifests and artifact contracts, qualify integration and compatibility gates, prototype nightly assembly, then qualify installation and stable release promotion. See [release engineering](release-engineering.md), [distribution](distribution.md), [compatibility](compatibility.md) and [integration testing](integration-testing.md). Flow and NodeGraph design foundations are published; implementation is not claimed. This track does not change component roadmaps.
