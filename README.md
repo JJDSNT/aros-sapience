@@ -25,3 +25,11 @@ Native applications may use any library independently. Optional adapters transla
 - [Roadmap and evidence](docs/roadmap.md)
 
 All proposed features require implementation and qualification. No protocol conformance, stable ABI or equal hardware coverage is implied.
+
+## Scope tracking
+
+- [Backlog (S01–S22)](docs/backlog.md)
+- [Traceability](docs/traceability.md)
+- [Research references](docs/references.md)
+- [Architecture decision records](docs/adr/README.md)
+- [Agent continuity context](AI_context/current_state.md)
