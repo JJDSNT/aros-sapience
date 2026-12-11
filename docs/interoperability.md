@@ -5,12 +5,12 @@ All integrations are proposals unless demonstrated by the component repositories
 | Interface | Owner | Reference |
 |---|---|---|
 | MCP | MCP | https://modelcontextprotocol.io/ |
-| A2A client/server | Agency | https://a2a-protocol.org/ |
-| AG-UI | Agency | https://docs.ag-ui.com/ |
+| A2A client/server | Agents | https://a2a-protocol.org/ |
+| AG-UI | Agents | https://docs.ag-ui.com/ |
 | A2UI | Independent renderer and adapters | https://a2ui.org/ |
-| Agent Skills | Agency | https://agentskills.io/ |
-| Model APIs | Cognition | https://platform.openai.com/docs/ ; https://docs.ollama.com/ |
-| Remote jobs | Cognition or Flow by semantics | https://docs.runpod.io/ |
+| Agent Skills | Agents | https://agentskills.io/ |
+| Model APIs | Inference | https://platform.openai.com/docs/ ; https://docs.ollama.com/ |
+| Remote jobs | Inference or Flow by semantics | https://docs.runpod.io/ |
 | ComfyUI | Flow | https://docs.comfy.org/ |
 | Graph state/control | Flow research | https://docs.langchain.com/oss/python/langgraph/overview |
 | Durable execution | Flow research | https://docs.temporal.io/ |
