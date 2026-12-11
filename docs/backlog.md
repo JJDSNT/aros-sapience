@@ -5,14 +5,14 @@ All IDs are coordination records, not GitHub issues or implementation authorizat
 | ID | Owner | Scope |
 |---|---|---|
 | S01 | Foundation | Audit current APIs, ABI, SDK and acceptance evidence; reconcile D4/E5; preserve existing roadmaps. |
-| S02 | Foundation | Plan Cognition/Agency repository and library rename with compatibility and migration; no rename yet. |
-| S03 | Cognition | Qualify independent ncnn, GGML, ONNX Runtime and other backends; CPU/GPU/NPU and virtual accelerators; tensor ownership and optional DLPack. |
-| S04 | Cognition | Preserve voice VO0–VO13 and E6 modalities: text, vision, speech, audio, music, video and multimodal; no new authorization. |
-| S05 | Cognition | Optional local/remote model services: OpenAI, Ollama, Anthropic, Gemini, vLLM and RunPod; client/server subsets, streaming and catalog. |
-| S06 | Agency | Native agent lifecycle, context, memory, learning, composition, supervision and policy; preserve existing research. |
-| S07 | Agency | Agent Skills SKILL.md discovery, progressive loading, compatibility, permissions and optional SKILLS: assign. |
-| S08 | Agency | A2A client/server, Agent Cards, tasks, artifacts, polling, streaming, push and delegation; distinguish advertised skills. |
-| S09 | Agency | AG-UI adapter and native event mapping; independent A2UI renderer with allowlisted components and transport adapters. |
+| S02 | Foundation | Retain Inference/Agents repository and library names; naming decision settled, no migration required. |
+| S03 | Inference | Qualify independent ncnn, GGML, ONNX Runtime and other backends; CPU/GPU/NPU and virtual accelerators; tensor ownership and optional DLPack. |
+| S04 | Inference | Preserve voice VO0–VO13 and E6 modalities: text, vision, speech, audio, music, video and multimodal; no new authorization. |
+| S05 | Inference | Optional local/remote model services: OpenAI, Ollama, Anthropic, Gemini, vLLM and RunPod; client/server subsets, streaming and catalog. |
+| S06 | Agents | Native agent lifecycle, context, memory, learning, composition, supervision and policy; preserve existing research. |
+| S07 | Agents | Agent Skills SKILL.md discovery, progressive loading, compatibility, permissions and optional SKILLS: assign. |
+| S08 | Agents | A2A client/server, Agent Cards, tasks, artifacts, polling, streaming, push and delegation; distinguish advertised skills. |
+| S09 | Agents | AG-UI adapter and native event mapping; independent A2UI renderer with allowlisted components and transport adapters. |
 | S10 | Flow | Specify typed data/control graphs, conditions, loops, parallelism, events, subgraphs, cancellation and bounded native executor. |
 | S11 | Flow | Durable checkpoints, recovery, timers, retries, idempotency, human approval and remote job reconciliation. |
 | S12 | Flow | Evaluate Open Workflow serialization, LangGraph state/control and Temporal durability; remote LangGraph adapter where justified. |
@@ -43,6 +43,6 @@ See release-engineering.md, distribution.md, compatibility.md and integration-te
 
 | ID | Owner | Scope |
 |---|---|---|
-| S26 | Cross-cutting | Evaluate an optional native http.library for reusable HTTP client/server and incremental HTTP/SSE transport across Cognition, Agency, Flow and MCP. Audit existing AROS HTTP implementations and MCP transport first; evaluate reuse, TLS integration, bounded buffering, backpressure, cancellation, connection lifecycle and platform costs. Keep protocol semantics outside the transport library. |
+| S26 | Cross-cutting | Evaluate an optional native http.library for reusable HTTP client/server and incremental HTTP/SSE transport across Inference, Agents, Flow and MCP. Audit existing AROS HTTP implementations and MCP transport first; evaluate reuse, TLS integration, bounded buffering, backpressure, cancellation, connection lifecycle and platform costs. Keep protocol semantics outside the transport library. |
 
 http.library is a candidate, not an approved new repository, ABI or implementation. Prefer existing maintained infrastructure where adequate. Native APIs must remain independent of HTTP. Coordinate with existing WebSocket and shared TLS research; do not make HTTP a mandatory Sapience dependency.
