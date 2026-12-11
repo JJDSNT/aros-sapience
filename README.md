@@ -37,3 +37,7 @@ All proposed features require implementation and qualification. No protocol conf
 ## Integration and distribution (proposed)
 
 Sapience will coordinate independently versioned component releases without becoming a required runtime. See [release engineering](docs/release-engineering.md), [distribution](docs/distribution.md), [compatibility](docs/compatibility.md) and [integration testing](docs/integration-testing.md). Optional [NodeGraph](https://github.com/JJDSNT/aros-nodegraph) remains independent. No pipeline is implemented yet.
+
+## Model management (planned)
+
+[AROS ModelHub](https://github.com/JJDSNT/aros-modelhub) is the independent native model catalog, acquisition, storage and lifecycle component. Its candidate modelhub.library, CLI and Zune/MUI application are planned suite deliverables, subject to qualification. Integration is optional; existing release pipelines and priorities are unchanged.
