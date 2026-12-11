@@ -8,12 +8,12 @@ Sapience is a proposed modular suite of native AROS libraries and optional servi
 
 | Pillar | Existing project | Responsibility |
 |---|---|---|
-| Cognition | [aros-inference](https://github.com/JJDSNT/aros-inference) | Model execution, local and remote inference |
-| Agency | [aros-agents](https://github.com/JJDSNT/aros-agents) | Agent lifecycle, autonomy, skills and delegation |
+| Inference | [aros-inference](https://github.com/JJDSNT/aros-inference) | Model execution, local and remote inference |
+| Agents | [aros-agents](https://github.com/JJDSNT/aros-agents) | Agent lifecycle, autonomy, skills and delegation |
 | Flow | [aros-flow](https://github.com/JJDSNT/aros-flow) | Typed graphs, workflows and durable execution |
 | MCP | [aros-mcp](https://github.com/JJDSNT/aros-mcp) | Tool and resource interoperability |
 
-Cognition and Agency are proposed names; existing inference.library and agents.library names and experimental ABIs remain unchanged. Flow is a new project, not an implemented runtime. This repository is an architectural reference, not a required runtime dependency.
+Inference and Agents are the adopted pillar names, aligned with aros-inference and aros-agents; existing inference.library and agents.library names and experimental ABIs remain unchanged. Flow is a new project, not an implemented runtime. This repository is an architectural reference, not a required runtime dependency.
 
 ## Architecture
 
