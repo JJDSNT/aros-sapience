@@ -20,3 +20,7 @@ Primary references for further qualification; versions and licenses must be pinn
 - [OpenTelemetry](https://opentelemetry.io/docs/)
 - [DNS-SD RFC 6763](https://www.rfc-editor.org/rfc/rfc6763)
 - [MCP lifecycle evidence](https://github.com/JJDSNT/aros-mcp/blob/main/docs/operation-lifecycle.md)
+
+## Exploratory research outside the roadmap
+
+- [Code Mode and programmable agent execution](research/code-mode.md) — research only; no implementation commitment or roadmap change.
