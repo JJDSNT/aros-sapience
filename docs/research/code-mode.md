@@ -17,7 +17,7 @@ A conceptual executor contract accepts source, authorized providers and executio
 - Inference generates code; Agents (agents.library, per the current suite naming) owns agent decisions and lifecycle.
 - MCP supplies interoperable tool discovery and invocation; Flow supplies explicit typed workflows and durable orchestration.
 - A programmable executor could be consumed by Agents and Flow without embedding a language engine into either or modifying MCP semantics.
-- Native providers could expose selected Exec message-port services, ARexx commands, DNS-SD discovery, ARDA diagnostics, ModelHub queries and registered workflows. These are illustrative integrations, not existing APIs.
+- Native providers could expose selected Exec message-port services, ARexx commands, DNS-SD discovery, ARDA diagnostics, Passarela queries and registered workflows. These are illustrative integrations, not existing APIs.
 - A Flow node could execute a program, and a program could invoke an authorized workflow. Avoid duplicating Flow's durable execution or Agents' policy/lifecycle responsibilities.
 - Local, hosted and remote execution could share a contract. A remote isolated executor may be valuable for security as well as performance.
 - ARexx is a historical analogue and potential provider, not something to replace. Discovery and typed contracts would require adapters.

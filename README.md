@@ -40,4 +40,4 @@ Sapience will coordinate independently versioned component releases without beco
 
 ## Model management (planned)
 
-[AROS ModelHub](https://github.com/JJDSNT/aros-modelhub) is the independent native model catalog, acquisition, storage and lifecycle component. Its candidate modelhub.library, CLI and Zune/MUI application are planned suite deliverables, subject to qualification. Integration is optional; existing release pipelines and priorities are unchanged.
+[AROS Passarela](https://github.com/JJDSNT/aros-passarela) is the independent native model catalog, acquisition, storage and lifecycle component. Its candidate passarela.library, CLI and Zune/MUI application are planned suite deliverables, subject to qualification. Integration is optional; existing release pipelines and priorities are unchanged.
