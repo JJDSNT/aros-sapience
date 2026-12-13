@@ -24,3 +24,4 @@ Primary references for further qualification; versions and licenses must be pinn
 ## Exploratory research outside the roadmap
 
 - [Code Mode and programmable agent execution](research/code-mode.md) — research only; no implementation commitment or roadmap change.
+- [Windows ML architecture reference](research/windows-ml-architecture-reference.md) — exploratory comparison; no roadmap change.
