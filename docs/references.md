@@ -28,3 +28,4 @@ Primary references for further qualification; versions and licenses must be pinn
 - [Tensor memory interoperability](research/tensor-memory-interoperability.md) — pinned backend API research; no roadmap change.
 - [Backend modularity](research/backend-modularity.md) — engine plugins and native loader research; no roadmap change.
 - [Model artifact lifecycle](research/model-artifact-lifecycle.md) — derived packages and caches; no roadmap change.
+- [Pipeline coordination](research/pipeline-coordination.md) — backpressure in time units and deadline-aware scheduling; no roadmap change.

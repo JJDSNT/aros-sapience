@@ -10,5 +10,6 @@ Evaluate optional backend packaging manifests covering engine revision, adapter 
 - [tensor-memory-interoperability](https://github.com/JJDSNT/aros-sapience/blob/main/docs/research/tensor-memory-interoperability.md)
 - [backend-modularity](https://github.com/JJDSNT/aros-sapience/blob/main/docs/research/backend-modularity.md)
 - [model-artifact-lifecycle](https://github.com/JJDSNT/aros-sapience/blob/main/docs/research/model-artifact-lifecycle.md)
+- [pipeline-coordination](https://github.com/JJDSNT/aros-sapience/blob/main/docs/research/pipeline-coordination.md)
 
 No new hardware or interoperability tests were performed for this note. Preserve existing priorities and independent operation.
