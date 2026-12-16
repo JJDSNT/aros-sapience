@@ -41,3 +41,11 @@ Sapience will coordinate independently versioned component releases without beco
 ## Model management (planned)
 
 [AROS ModelHub](https://github.com/JJDSNT/aros-modelhub) is the independent native model catalog, acquisition, storage and lifecycle component. Its candidate modelhub.library, CLI and Zune/MUI application are planned suite deliverables, subject to qualification. Integration is optional; existing release pipelines and priorities are unchanged.
+
+## Open Standards First
+
+Prioritize open standards, publicly documented specifications, interoperable interfaces and reusable open-source implementations. Evaluate specification and implementation licenses separately, alongside portability, resource costs, security, maturity and conformance evidence. Isolate proprietary protocols behind adapters where practical. Introduce custom protocols or interfaces only when existing standards cannot adequately satisfy requirements, and document the rationale. This principle does not select a protocol, dependency or architecture, nor change existing implementation priorities.
+
+## External physical-world integration (research)
+
+[AROS Robotics](https://github.com/JJDSNT/aros-robotics) explores bidirectional integration with external robots, including raw, processed and semantic sensor data (camera, LiDAR, audio, pose and maps), telemetry and task requests. [AROS Home Automation](https://github.com/JJDSNT/aros-homeautomation) explores residential equipment and semantic spatial context. These are complementary independent domains, not mandatory runtime dependencies. Investigate optional integration with Inference, Agents, Flow and MCP, including temporal and spatial metadata, provenance, authorization and external safety boundaries. No new roadmap commitment or architecture is implied.
