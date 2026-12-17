@@ -54,7 +54,7 @@ store milestones are activated. If baseline stability is inadequate, stop.
 
 ```text
 KITTY native Zune UI + independent KITT visual component
-  -> application controller / bounded conversation and UI event mapping
+  -> KITTY reference voice-worker/controller (composition, correlation, interaction policy)
      -> direct native Agents D2/D3 + SE1
      -> independent native voice module -> AHI / conventional providers
                                           -> inference.library (neural voice providers)
@@ -69,7 +69,7 @@ tool mediation and cognitive binding; the existing native voice module owns
 capture/KWS/VAD/STT/TTS/playback and provider/lifecycle coordination;
 Inference owns generic model execution. Formalize this already modular
 implementation according to the [voice boundary](https://github.com/JJDSNT/aros-inference/blob/main/docs/voice-architecture.md#formalized-native-voice-module).
-Keep the voice module in its current repository for this delivery; no new
+The [reference conversational voice-worker/controller](https://github.com/JJDSNT/aros-inference/blob/main/docs/voice-architecture.md#reference-composition-and-voice-worker-boundary) is the application-level composition of these modules, not itself the generic voice service. It coordinates sessions, events, transcript-to-run and response-to-speech, cancellation and shutdown; it does not implement model/agent execution or audio mechanisms. Preserve the complete-turn standalone control. Keep the voice module in its current repository for this delivery; no new
 library/ABI or provider expansion required. KITT knows only levels/reset of the represented audio
 stream. No network transport, AG-UI adapter or protocol experiment in this
 delivery.
