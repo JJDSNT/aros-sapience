@@ -23,6 +23,7 @@ Native applications may use any library independently. Optional adapters transla
 - [Interoperability and standards](docs/interoperability.md)
 - [Security and lifecycle](docs/security.md)
 - [Roadmap and evidence](docs/roadmap.md)
+- [Sapience Express](docs/express-roadmap.md) · [Voice Express](docs/voice-express-roadmap.md)
 
 All proposed features require implementation and qualification. No protocol conformance, stable ABI or equal hardware coverage is implied.
 
