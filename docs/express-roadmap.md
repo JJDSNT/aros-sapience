@@ -2,7 +2,7 @@
 
 Status: agreed planning direction, not implementation evidence or authorization to start. From 2026-12-16 the joint Agents/Inference Express objective is robust native KITTY (below). SE1 is accepted within its documented scope; SE2–SE7 remain the master trajectory. See the [proposed joint KITTY Express execution roadmap](kitty-express-joint-roadmap.md) for prerequisites, dependencies, native product integration and active gates J0, J1, J3, J4, J5 (J2 deferred); owner start approval remains required.
 
-**Cross-repository Voice Express:** [Sapience Voice Express (VE1–VE7)](voice-express-roadmap.md) is the authoritative voice workstream under this master roadmap. It recovers VO12/VO13 and promotes reusable conversational composition into Agents, with native KITTY as the product consumer. J0 and owner start approval remain unchanged; the J1/J3/J4/J5 checkpoints reference VE rather than duplicate acceptance.
+**Cross-repository Voice Express:** [Sapience Voice Express (VE1–VE7)](voice-express-roadmap.md) is the authoritative voice workstream under this master roadmap. It recovers VO12/VO13 and promotes reusable conversational composition into Agents, with native KITTY as the product consumer. J0 and owner start approval remain unchanged. J0 exit triggers Voice Express review; J1 qualifies Inference provider contracts before corresponding Agents implementation, not completion of unrelated Inference features. See the [J1 handoff checklist](kitty-express-joint-roadmap.md#j1--matched-native-foundation-and-reusable-stages). J1/J3/J4/J5 reference the same VE evidence, not separate delivery or acceptance cycles.
 
 References: [persistent agent platforms](research/persistent-agent-platforms.md), [interoperability](interoperability.md). OpenBot informs decoupled interaction, OpenDots workspace experience, nanoMuse persistence and proactive agents. Prefer independent implementations and standards, not wholesale ports.
 
@@ -84,9 +84,10 @@ existing applications as independent regression controls. Cross-project
 blockers belong to their source owner. Do not hardcode KITTY, one model,
 or pt-BR into shared libraries.
 
-Start by comparing existing native Agents D3 with current Inference and
-the KITTY v0 control. Close evidenced compatibility, lifecycle, voice and
-resource gaps, then native text → voice → authorized actions in KITTY
+After J0 review, establish the required Inference provider contracts in J1;
+then compare D3 with the accepted native SDK and KITTY v0 control. Close
+only evidenced compatibility, lifecycle, voice and resource gaps in VE1–VE5,
+then native text → voice → authorized actions in KITTY
 K3, wake/rearm and necessary desktop interaction (K4/K5). Use the
 [Agents Express plan](https://github.com/JJDSNT/aros-agents/blob/main/docs/express-roadmap.md),
 [Inference plan](https://github.com/JJDSNT/aros-inference/blob/main/docs/roadmap.md#inference-express--kitty-reference-delivery),
