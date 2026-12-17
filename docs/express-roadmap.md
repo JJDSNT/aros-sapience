@@ -1,6 +1,6 @@
 # Agent environment — master roadmap
 
-Status: agreed planning direction, not implementation evidence or authorization to start. From 2026-12-16 the joint Agents/Inference Express objective is robust native KITTY (below). SE1 is accepted within its documented scope; SE2–SE7 remain the master trajectory. See the [proposed joint KITTY Express execution roadmap](kitty-express-joint-roadmap.md) for prerequisites, dependencies, native product integration and AG-UI experimentation and gates J0–J5; owner start approval remains required.
+Status: agreed planning direction, not implementation evidence or authorization to start. From 2026-12-16 the joint Agents/Inference Express objective is robust native KITTY (below). SE1 is accepted within its documented scope; SE2–SE7 remain the master trajectory. See the [proposed joint KITTY Express execution roadmap](kitty-express-joint-roadmap.md) for prerequisites, dependencies, native product integration and active gates J0, J1, J3, J4, J5 (J2 deferred); owner start approval remains required.
 
 References: [persistent agent platforms](research/persistent-agent-platforms.md), [interoperability](interoperability.md). OpenBot informs decoupled interaction, OpenDots workspace experience, nanoMuse persistence and proactive agents. Prefer independent implementations and standards, not wholesale ports.
 
@@ -14,7 +14,7 @@ References: [persistent agent platforms](research/persistent-agent-platforms.md)
 | SE6 — Native Agent Workspace | Reference application with conversations, agent selection, tasks, A2UI and activity monitoring; native and external UI options. | Sapience application layer; placement TBD |
 | SE7 — Integrated Qualification | End-to-end distribution and qualification with Inference, MCP, Passarela, Flow where applicable, AG-UI, A2UI and A2A. | aros-sapience coordination |
 
-**SE2 independent interoperability gate (separate from native KITTY product acceptance):** Demonstrate an independent external UI interacting with a native AROS agent via AG-UI, including streaming, state, cancellation and bounded human interaction. OpenBot is a candidate, not a mandatory dependency. No complete workspace, A2UI, A2A or durable autonomous scheduling is required at this gate.
+**SE2 independent interoperability gate (deferred outside the native KITTY Express):** Demonstrate an independent external UI interacting with a native AROS agent via AG-UI, including streaming, state, cancellation and bounded human interaction. OpenBot is a candidate, not a mandatory dependency. No complete workspace, A2UI, A2A or durable autonomous scheduling is required at this gate.
 
 The complete architecture should ultimately demonstrate a user initiating a task, receiving a generated interface, authorizing a tool action, observing MCP use and A2A delegation, and recovering an authorized activity after UI disconnect. Preserve independent native APIs and optional adapters; Passarela and Flow are not mandatory runtime dependencies. Authentication, authorization and discovery remain distinct.
 
@@ -29,11 +29,9 @@ isolated APIs or external UI protocols. This supersedes the earlier
 Express acceptance criterion based solely on SE2. SE1 stays accepted
 within its previous scope; E1–E5 and all other accepted evidence remain
 valid in their original profiles. SE2 (AG-UI) retains its name, approved pin and independent interoperability
-objective. Owner clarification: the primary KITTY product uses native
-Agents APIs; KITTY can also act as an experimental AG-UI client to test
-and qualify SE2 using the same application. Keep independent conformance
-and native product acceptance distinct; neither is evidence of the other.
-Do not make AG-UI a production dependency or prerequisite. See the [joint execution roadmap](kitty-express-joint-roadmap.md).
+objective. Owner clarification: this Express delivers KITTY through direct
+native Agents APIs only. SE2 and any experimental KITTY AG-UI client are
+explicitly deferred beyond this cycle; preserve the protocol research. See the [joint execution roadmap](kitty-express-joint-roadmap.md).
 J0 closes existing Inference commitments before starting J1–J5.
 No change to the scope of later SE3–SE7, unrelated port priorities or
 authorization to start implementation is implied.
@@ -89,7 +87,7 @@ K3, wake/rearm and necessary desktop interaction (K4/K5). Use the
 [Agents Express plan](https://github.com/JJDSNT/aros-agents/blob/main/docs/express-roadmap.md),
 [Inference plan](https://github.com/JJDSNT/aros-inference/blob/main/docs/roadmap.md#inference-express--kitty-reference-delivery),
 and [KITTY integration audit](https://github.com/JJDSNT/aros-kitt/blob/main/docs/agents-integration.md).
-AG-UI is the separate SE2 protocol qualification track. Use KITTY as an experimental consumer, compare native and AG-UI behavior, and preserve the pinned independent conformance peer; do not make the experiment or libwebsockets mandatory for the native product. A2UI, A2A, MCP, Flow, Matter and managed Passarela stores remain optional for the native gate. Inference E7 OpenAI-compatible serving is an independent, provider-side API, not an AG-UI or KITTY dependency. Complete the existing Passarela conventional E7 work in J0; direct `MODELS:` remains valid. Scope the native hosted target first; keep m68k, big-endian
+AG-UI is deferred to a later SE2 intervention; no endpoint implementation, experimental consumer or interoperability qualification in this Express. No libwebsockets dependency for native KITTY. A2UI, A2A, MCP, Flow, Matter and managed Passarela stores remain optional for the native gate. Inference E7 OpenAI-compatible serving is an independent, provider-side API, not an AG-UI or KITTY dependency. Complete the existing Passarela conventional E7 work in J0; direct `MODELS:` remains valid. Scope the native hosted target first; keep m68k, big-endian
 runtime qualification, hardware diversity and broader interoperability
 on the respective roadmaps.
 
@@ -97,4 +95,4 @@ on the respective roadmaps.
 
 Historical owner decision (2026-12-13, before the KITTY redirection): after the then-planned SE2 delivery gate, pursue `http.library` in aros-sapience as its first directly owned shared software component, extending its integration, packaging and distribution responsibilities. This is a separate cross-cutting track, not SE3 or an additional SE2 acceptance requirement.
 
-The later owner-approved [libwebsockets port](https://github.com/JJDSNT/aros-websockets/blob/main/docs/roadmap.md) supplies the comprehensive shared networking direction instead of building another HTTP engine. The SE2 experimental/interoperability track requires actually qualified HTTP/SSE client and server capabilities, not merely W0 WS/WSS evidence; the native KITTY path does not depend on transport qualification. Preserve the AG-UI codec/session/transport separation and S26 historical requirements; reconcile sequencing and qualification with the owner. No separate http.library implementation is part of the joint plan. See [joint roadmap](kitty-express-joint-roadmap.md) and [S26](backlog.md#shared-http-infrastructure-research).
+The later owner-approved [libwebsockets port](https://github.com/JJDSNT/aros-websockets/blob/main/docs/roadmap.md) supplies the comprehensive shared networking direction instead of building another HTTP engine. The deferred SE2 experimental/interoperability track requires actually qualified HTTP/SSE client and server capabilities, not merely W0 WS/WSS evidence; the native KITTY path does not depend on transport qualification. Preserve the AG-UI codec/session/transport separation and S26 historical requirements; reconcile sequencing and qualification with the owner. No separate http.library implementation is part of the joint plan. See [joint roadmap](kitty-express-joint-roadmap.md) and [S26](backlog.md#shared-http-infrastructure-research).
