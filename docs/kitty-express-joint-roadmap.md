@@ -56,7 +56,8 @@ store milestones are activated. If baseline stability is inadequate, stop.
 KITTY native Zune UI + independent KITT visual component
   -> application controller / bounded conversation and UI event mapping
      -> direct native Agents D2/D3 + SE1
-     -> local voice stages -> Inference capture/KWS/VAD/STT/TTS/AHI
+     -> independent native voice module -> AHI / conventional providers
+                                          -> inference.library (neural voice providers)
 Agents D3 cognition -> inference.library (one language model per run)
 ```
 
@@ -64,8 +65,12 @@ Use direct native APIs and owner-task session handles; one authoritative
 logical dialogue/history and one language model owner. Reuse bounded
 application events/messages and local voice stages. KITTY owns user
 interaction and transcript/prompt presentation; Agents owns run, authority,
-tool mediation and cognitive binding; Inference owns execution and reusable
-speech capabilities. KITT knows only levels/reset of the represented audio
+tool mediation and cognitive binding; the existing native voice module owns
+capture/KWS/VAD/STT/TTS/playback and provider/lifecycle coordination;
+Inference owns generic model execution. Formalize this already modular
+implementation according to the [voice boundary](https://github.com/JJDSNT/aros-inference/blob/main/docs/voice-architecture.md#formalized-native-voice-module).
+Keep the voice module in its current repository for this delivery; no new
+library/ABI or provider expansion required. KITT knows only levels/reset of the represented audio
 stream. No network transport, AG-UI adapter or protocol experiment in this
 delivery.
 
@@ -106,7 +111,7 @@ UTF-8 across fragments, AgentCogSize, HOLD/ack, ownership, lifecycle,
 cancel/quiescence, reset and cleanup. Reuse SE1 (34 native regressions
 accepted); no reopening absent a demonstrated integration defect.
 
-Inference exposes reusable capture/KWS/VAD, STT transcript, independent
+Formalize the existing native voice module's reusable capture/KWS/VAD, STT transcript, independent
 speech generation/segmentation and AHI playback/levels with stop/drain
 contracts. Current voice worker's complete-turn commands own the GGUF
 history and generation; sending agent output to them would generate
