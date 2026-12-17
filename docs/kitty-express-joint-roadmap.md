@@ -53,28 +53,18 @@ work; actual big-endian runtime qualification is separately reported, not
 inferred from cross-builds. No unrelated E6 modalities or future managed
 store milestones are activated. If baseline stability is inadequate, stop.
 
+**Transition reminder at J0 exit:** before starting new work, consult
+[Sapience Voice Express](voice-express-roadmap.md) and reconcile VE1–VE7
+against the accepted baseline. Use its consumer requirements to prioritize
+Inference Express work at J1; this review does not authorize starting the
+Agents/KITTY integration while the required provider contracts are unsettled.
+
 ## Architecture and protocol responsibilities
 
-See [Voice Express architecture and ownership](voice-express-roadmap.md#architecture-and-ownership).
-
-```text
-KITTY native Zune UI + independent KITT visual component
-  -> native Agents conversational capability (optional)
-       -> D2/D3 + SE1 -> inference.library (cognition)
-       -> native Voice provider -> independent voice module
-                                   -> AHI / conventional providers
-                                   -> inference.library (neural voice)
-```
-
-Use owner-task native APIs, one dialogue/history and one language-model owner.
-Agents offers reusable conversation/voice coordination; Voice owns acoustic
-streams, STT/TTS, profiles, playback and timing; Inference owns model execution.
-KITTY owns product UI, preferences and explicit user consent, not orchestration
-of the acoustic/cognitive pipeline. Preserve the existing voice-worker as a
-standalone complete-turn reference and extract evidenced seams for VE1–VE5.
-No required new public ABI, daemon, network protocol or new repository.
-Independent voice/Inference clients and agents without voice remain valid.
-KITT receives only correlated own-voice levels/reset and presentation state.
+[Voice Express architecture and ownership](voice-express-roadmap.md#architecture-and-ownership)
+is the single reference for native Voice/Agents/Inference/KITTY composition.
+The earlier application-owned orchestration stays a standalone regression
+control; the product consumes optional reusable Agents conversation.
 
 Inference E7a/E7b is a **separate provider-side service roadmap**: expose
 OpenAI-compatible inference APIs above the native library, not a client
@@ -101,40 +91,38 @@ change to the port's separate roadmap or priorities.
 
 ## J1 — matched native foundation and reusable stages
 
-VE1–VE3 in [Voice Express](voice-express-roadmap.md#ve-delivery-checkpoints) are the authoritative technical checkpoints for this foundation. Inference + Agents (KITT v0 as regression). After J0, pin a matched native
-SDK/library/image and representative direct chat fixture with measured
-resource limits. Audit D3's v4 pin and current generation SDK: D3 uses
-plain InfGeneration while the v6 voice worker requests
-INF_GENERATION_PARSE_SPECIAL for ChatML. Compare native direct vs D3;
-provide opt-in size/version-negotiated generation options where necessary,
-preserve older defaults and standalone deterministic Agents. Verify
-bounded prompt/history, multiple turns, role/prompt fidelity, streamed
-UTF-8 across fragments, AgentCogSize, HOLD/ack, ownership, lifecycle,
-cancel/quiescence, reset and cleanup. Reuse SE1 (34 native regressions
-accepted); no reopening absent a demonstrated integration defect.
+The [VE1–VE3 delivery checkpoints](voice-express-roadmap.md#ve-delivery-checkpoints)
+define the technical work and evidence for J1. After J0 and owner start
+approval, **Inference Express first** closes the concrete provider gaps:
+VE1–VE2 independent Voice capabilities and the Inference-side cognitive SDK
+handoff required by VE3. These are the same deliveries, not successive
+Inference and Voice implementation cycles.
 
-Formalize the existing native voice module's reusable capture/KWS/VAD, STT transcript, independent
-speech generation/segmentation and AHI playback/levels with stop/drain
-contracts. Current voice worker's complete-turn commands own the GGUF
-history and generation; sending agent output to them would generate
-again. Select minimal evidence-backed native seams (not a new universal
-voice ABI by decree). Preserve the standalone complete-turn client,
-avoid mandatory Agents dependency, test one GGUF owner plus needed STT/TTS
-co-residency, model admission and repeated resource reclamation. Use
-MODELS: directly and optional resolved/leased paths with correct lifetime.
-KITT v0 stays as regression, not the implementation to discard.
+**Contract-readiness checkpoint (second transition reminder).** Before
+starting each dependent Agents increment, Inference publishes the relevant
+matched SDK/library/image, supported profile, documented request/result,
+buffer/lifetime and error semantics and executed native provider evidence:
 
-Qualify the native common contracts for a scoped, typed tool proposal,
-deterministic authorization, interrupt/resume idempotency, denial/expiry,
-result correlation and unknown effect (J1/J4 as required by native product).
-Reuse D2/D4 only within verified capabilities; no generic tool parser or
-raw LLM text grants authority. Do not schedule this native capability work
-behind transport qualification.
+- Cognitive handoff: compare current direct generation against the pinned
+  D3/v4 contract; settle necessary generation options (e.g. parse-special),
+  model/session/request lifetime, bounded streamed UTF-8, cancellation,
+  completion, prefix reuse and admission. Retain backward/default behavior
+  or document negotiated incompatibility.
+- Voice handoff: VE1–VE2 qualify the required independent capture/STT and
+  speak-only/TTS/playback contracts, profiles, bounded payloads, progress,
+  cancellation/drain and resource ownership without Agents or a GGUF turn.
 
-Exit: direct/D3 matched text and cognitive/session regressions; independent
-voice stages demonstrate replay transcription and speak-only playback
-without loading a second GGUF model; compare against the standalone
-voice baseline. Pin the versions and measure limits before proceeding.
+Review the specific readiness evidence with the owner. Only after the
+cognitive handoff is accepted, adapt and qualify D3/SE1 (VE3); only after
+both handoffs and VE3, begin native voice integration (VE4). The provider
+work can be prepared independently; no premature consumer development
+against moving contracts or requirement for an irreversible public ABI.
+
+Reuse the established J0 lifetime and MODELS: / optional Passarela controls.
+Qualify scoped typed native authorization/unknown-effect contracts when
+needed for J4; no network dependency. J1 closes with VE1–VE3 evidence once,
+not a second execution of the same tests. Record accepted revisions,
+capability limits and remaining gaps; stop if the provider handoff fails.
 
 ## J2 — SE2 reserved, deferred
 
@@ -144,24 +132,13 @@ Revisit only in a separate future intervention.
 
 ## J3 — reusable native conversation and direct KITTY product
 
-Complete VE4 (agent voice provider) and VE5 (reusable optional conversation)
-using a minimal native Shell client before VE6. Reuse D2/D3 + SE1 rather than
-replicate session/run state. Compose independent acoustic stages and cognition
-in Agents, not in KITTY. The existing reference worker and its results
-inform the migration; preserve v0 and standalone controls.
-
-Reconcile main planning and actual k3-kitty implementation (v0 evidence at
-8c9941f); preserve KITT visual component and UI event mapping. KITTY uses the
-native conversational capability for text and voice; it consumes correlated
-UTF-8, state, transcript, envelope and operation events. Preserve responsive
-Zune, one history/model, manual mode, reset/quit and correct bounded
-cancellation. Test replay/half-duplex first; qualify physical routes
-separately. No independent conversation engine or direct STT/LLM/TTS
-coordination in KITTY.
-
-Exit: VE4–VE6 applicable native proof, typed and replay spoken multi-turn,
-correct envelope and reuse demonstrated by the Shell consumer. Full product
-voice and scoped authorized action remain J4; J3 does not require SE2.
+After J1, use VE4 and VE5 and their minimal native Shell consumer proof;
+then integrate KITTY under VE6 (an accepted text-only slice can guide
+text-only integration). The [VE checkpoints](voice-express-roadmap.md#ve-delivery-checkpoints)
+own implementation details and evidence; J3 records the same proof of
+typed/replayed multi-turn, responsive UI, correct envelope and independent
+reusable consumption. Preserve KITT and standalone v0. J4 completes VE6
+product hardening and the scoped authorized action. No SE2 dependency.
 
 ## J4 — robust reference product: voice and authorized action
 
@@ -185,28 +162,21 @@ effect; repeatable voice/wake/cancel and failure recovery on agreed target.
 
 ## J5 — joint qualification and owner acceptance
 
-VE7/VO13 is the voice qualification component of J5, not an additional independent gate. Sapience coordinates a single pinned manifest (repo SHAs, native SDK/image,
-model checksums/profiles/voices, configuration; package and reproducible
-instructions). On matched hosted x86_64, regress standalone Inference/voice,
-D1–D4/SE1 deterministic and cognitive paths, actual native KITTY end-to-end
-text/voice/action and independent KITT. Include negative input/cancel/detach, memory pressure, failed load/provider,
-bounded queues, repeated open/run/close/restart and resource release.
-Before final run agree measured pass/fail budgets from J0/J1 and KITTY v0:
-time to first text/audio, total turn, interrupt-to-silence, UI progress,
-resident memory/stack/leak trends, bounded payloads/queues and voice
-recognition/quality. Do not invent numerical targets or waive defects to
-meet a schedule. Document actual mic/speaker and duplex evidence, host
-versus native versus architecture-specific results, BE/m68k and other
-unqualified limits. Relevant endianness fixes/byte vectors are required;
-not universal hardware claims. Owner accepts the native product with
-measured results, explicit disposition of limitations and installable
-matched artifacts. SE2 is deferred and has no acceptance criterion in
-this intervention.
+[VE7/VO13 and the voice qualification principles](voice-express-roadmap.md#contract-and-qualification-principles)
+are the voice component of this gate, not a second acceptance cycle. Use
+one pinned Sapience manifest, one set of matched native regressions and
+agreed resource/latency/quality budgets; include the J4 scoped native
+authorization and independent KITT product evidence. Owner acceptance
+covers the [joint functional criteria](express-roadmap.md#joint-functional-acceptance)
+with exact revisions, reproducible artifacts and explicit unsupported
+profiles/limitations (including actual endianness/platform qualification).
+Reference accepted prior evidence rather than repeat unchanged checks;
+repeat impacted tests as needed. SE2 is deferred.
 
 ## Execution and ownership
 
-J0 precedes start; J1 native foundation precedes J3, then J4 and native
-J5 acceptance. J2 is reserved/deferred. Before implementation, the
+J0 triggers planning review; J1 provider contract readiness precedes the
+corresponding consumer work, then J3, J4 and one J5 acceptance. J2 is reserved/deferred. Before implementation, the
 development agent reconciles each checkpoint against actual branches,
 accepted evidence and open issues: reuse completed work and implement only
 remaining gaps. After J0, parallelize only independent
