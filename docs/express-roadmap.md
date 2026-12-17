@@ -2,6 +2,8 @@
 
 Status: agreed planning direction, not implementation evidence or authorization to start. From 2026-12-16 the joint Agents/Inference Express objective is robust native KITTY (below). SE1 is accepted within its documented scope; SE2–SE7 remain the master trajectory. See the [proposed joint KITTY Express execution roadmap](kitty-express-joint-roadmap.md) for prerequisites, dependencies, native product integration and active gates J0, J1, J3, J4, J5 (J2 deferred); owner start approval remains required.
 
+**Cross-repository Voice Express:** [Sapience Voice Express (VE1–VE7)](voice-express-roadmap.md) is the authoritative voice workstream under this master roadmap. It recovers VO12/VO13 and promotes reusable conversational composition into Agents, with native KITTY as the product consumer. J0 and owner start approval remain unchanged; the J1/J3/J4/J5 checkpoints reference VE rather than duplicate acceptance.
+
 References: [persistent agent platforms](research/persistent-agent-platforms.md), [interoperability](interoperability.md). OpenBot informs decoupled interaction, OpenDots workspace experience, nanoMuse persistence and proactive agents. Prefer independent implementations and standards, not wholesale ports.
 
 | Milestone | Outcome | Implementation ownership |
@@ -36,7 +38,7 @@ J0 closes existing Inference commitments before starting J1–J5.
 No change to the scope of later SE3–SE7, unrelated port priorities or
 authorization to start implementation is implied.
 
-The [formal native voice module boundary](https://github.com/JJDSNT/aros-inference/blob/main/docs/voice-architecture.md#formalized-native-voice-module) is an explicit architectural direction: KITTY consumes independent voice and native Agents capabilities; both may consume inference.library without duplicating models or history. Reuse existing voice modules in Inference; no mandatory separate library, new provider or network dependency.
+The [formal native voice module boundary](https://github.com/JJDSNT/aros-inference/blob/main/docs/voice-architecture.md#formalized-native-voice-module) is an explicit architectural direction: KITTY consumes the optional native conversational capability of Agents, including voice. Agents coordinates the independent Voice module and cognitive provider, both of which can use inference.library. Voice stays independently consumable; no duplicate models or history, mandatory separate library or network dependency. See [Voice Express](voice-express-roadmap.md).
 
 ### Joint functional acceptance
 
@@ -45,7 +47,7 @@ not a new throwaway assistant. The delivery must demonstrate on a matched
 AROS hosted x86_64 SDK/image:
 
 - Native KITTY uses direct Agents APIs, with a single logical assistant and a native Agents session and run lifecycle,
-  one language-model owner and one bounded application conversation history;
+  one language-model owner and one bounded conversation history in the reusable Agents conversational capability;
   device/model/profile selection with explicit failure/fallback.
 - Multi-turn contextual dialogue in Brazilian Portuguese via typed input
   and voice: wake activation/rearm and a manual path, VAD/STT → agent
@@ -73,9 +75,9 @@ AROS hosted x86_64 SDK/image:
 **Ownership:** Inference provides reusable model execution, generative
 options and voice capabilities (VO0–VO13), loading/admission, lifetime
 and reproducibility; Agents provides reusable native sessions, cognition
-adapter, event streams, authority, tools and operation lifecycle; KITTY
-owns product interaction, transcript/prompt policy, voice coordination
-and native UI; KITT remains an independent visual class. Sapience
+adapter, event streams, authority, tools, operation lifecycle and optional
+conversational/voice-provider coordination; KITTY owns product interaction,
+preferences, consent and native UI; KITT remains an independent visual class. Sapience
 coordinates matched component versions, integration evidence, packaging
 and delivery. Keep standalone Inference, deterministic/SNN Agents and
 existing applications as independent regression controls. Cross-project
