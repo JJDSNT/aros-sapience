@@ -36,6 +36,8 @@ J0 closes existing Inference commitments before starting J1–J5.
 No change to the scope of later SE3–SE7, unrelated port priorities or
 authorization to start implementation is implied.
 
+The [formal native voice module boundary](https://github.com/JJDSNT/aros-inference/blob/main/docs/voice-architecture.md#formalized-native-voice-module) is an explicit architectural direction: KITTY consumes independent voice and native Agents capabilities; both may consume inference.library without duplicating models or history. Reuse existing voice modules in Inference; no mandatory separate library, new provider or network dependency.
+
 ### Joint functional acceptance
 
 Use the actual `k3-kitty` application and qualified voice/agent baselines,
