@@ -3,14 +3,15 @@
 2026-12-16 — proposed coordinated work plan for owner review. **Planning only:
 no implementation start, branch promotion, ABI change or new qualification
 is authorized by this record.** KITTY is the reference product; the shared
-libraries must remain independently reusable. Owner clarification on 2026-12-16: the product delivery is direct native
-integration of KITTY with Agents and Inference; KITTY may additionally
-serve as an experimental AG-UI consumer to qualify SE2 and investigate
-interoperability. This replaces the previous proposal to mandate AG-UI
-in the product path. Separate native product acceptance from protocol
-qualification; neither replaces the other. Keep SE1 accepted, all accepted
-E/VO/K evidence within its actual scope, and the original milestone numbers.
-J0–J5 below are coordination checkpoints, not replacement roadmaps.
+libraries must remain independently reusable. Owner direction (2026-12-16): deliver KITTY through direct native Agents
+and Inference integration only. **SE2 (AG-UI), including any KITTY AG-UI
+experiment, is deferred outside this Express cycle.** Preserve its approved
+protocol pin and future research; do not implement or qualify it as part of
+this intervention. Keep SE1 accepted, earlier E/VO/K evidence within its
+actual scope, and original milestone numbers. J0, J1, J3, J4 and J5 are
+active planning checkpoints; J2 remains reserved/deferred. Reconcile actual
+development state before work; do not restart accepted work or infer progress
+from this roadmap.
 
 ## J0 — prerequisites: finish the existing Inference intervention first
 
@@ -54,33 +55,19 @@ store milestones are activated. If baseline stability is inadequate, stop.
 ```text
 KITTY native Zune UI + independent KITT visual component
   -> application controller / bounded conversation and UI event mapping
-     -> direct native Agents D2/D3 + SE1          [DELIVERED PRODUCT]
-     -> experimental AG-UI client                [QUALIFICATION ONLY]
-          -> HTTP/SSE SE2 adapter -> same native Agents contracts
+     -> direct native Agents D2/D3 + SE1
      -> local voice stages -> Inference capture/KWS/VAD/STT/TTS/AHI
 Agents D3 cognition -> inference.library (one language model per run)
 ```
 
-KITTY is primarily the real native reference **product**. A selectable
-experimental AG-UI consumer (test build or bounded prototype) may reuse
-its conversation controller, UI and local voice stages, to verify SE2
-through a real application. Do not make HTTP/SSE, libwebsockets or
-the experimental adapter mandatory in the native delivery. Do not
-require permanent maintenance of two production backends; decide after
-measured evidence and owner review. Use the pinned independent protocol
-peer as the conformance oracle; KITTY adds practical validation and
-comparison, not a substitute for independent conformance.
-
-Use one authoritative logical conversation/history and one language
-model owner in each path; do not run both routes for the same request or
-repeat side effects during comparisons. Keep native session/operation
-handles on the relevant owner task (local controller or SE2 server).
-Reuse bounded application events/messages and voice stages. KITTY owns
-user interaction and transcript/prompt presentation; Agents owns run,
-authority, tool mediation and cognitive binding; Inference owns execution
-and reusable speech capabilities. KITT knows only levels/reset of the
-represented audio stream. Audio PCM stays on the local native voice path;
-AG-UI transports supported interaction events, not raw audio.
+Use direct native APIs and owner-task session handles; one authoritative
+logical dialogue/history and one language model owner. Reuse bounded
+application events/messages and local voice stages. KITTY owns user
+interaction and transcript/prompt presentation; Agents owns run, authority,
+tool mediation and cognitive binding; Inference owns execution and reusable
+speech capabilities. KITT knows only levels/reset of the represented audio
+stream. No network transport, AG-UI adapter or protocol experiment in this
+delivery.
 
 Inference E7a/E7b is a **separate provider-side service roadmap**: expose
 OpenAI-compatible inference APIs above the native library, not a client
@@ -93,29 +80,17 @@ necessary to render KITTY's native Zune UI. A2A, general MCP/Flow,
 proactive persistence, Matter and managed Passarela extensions remain
 outside the joint gate unless a demonstrated blocker requires review.
 
-## SE2 transport dependency only: use the shared port, not a duplicate HTTP engine
+## Deferred interoperability and transport
 
-[AROS libwebsockets roadmap](https://github.com/JJDSNT/aros-websockets/blob/main/docs/roadmap.md):
-W0 accepted for hosted x86_64; W1 authorized/in progress in the repository
-record; W2 qualifies HTTP client/server and SSE, W3 qualifies distribution
-and independent consumers. The port's owner-approved comprehensive
-upstream-based direction replaces the earlier speculative http.library
-direction for this plan. Confirm the actual scheduling with the owner;
-do not preempt the Matter/port work or claim W0 proves HTTP/SSE. Before
-implementing the production SE2 transport, require a pinned W2-capable
-stage with HTTP POST request bodies, incremental SSE reading/writing,
-disconnect/error/backpressure, bounded buffers, owner-task integration,
-and both hosted AROS client and server evidence. Prefer the W3-qualified
-shared library for distribution; if static staging is needed, record it
-and its independent-consumer regression, with no hidden second runtime.
-If the required transport fails qualification, file it in the port
-tracker and stop that path for review. No new http.library or private
-general-purpose HTTP engine is in the proposed scope. Keep codec/session
-mapping transport-independent. HTTP/SSE is the pinned AG-UI binding;
-WebSockets support alone does not qualify it. Loopback/isolated network
-first; remote exposure/TLS needs separate qualified server/client policy.
-These dependencies apply to SE2 and the experimental AG-UI consumer only;
-J1/J3/J4 native product work does not wait for port or protocol delivery.
+The SE2 AG-UI provider and a potential experimental KITTY consumer remain
+future work, with the [approved pin](https://github.com/JJDSNT/aros-agents/blob/main/docs/se2-protocol-pin.md) and
+[Agents roadmap](https://github.com/JJDSNT/aros-agents/blob/main/docs/express-roadmap.md).
+Revisit independent protocol conformance and native-vs-AG-UI comparison
+after the native delivery, with owner review. The qualified libwebsockets
+HTTP/SSE port is relevant to that later work but is not a dependency or
+acceptance requirement for this Express. Preserve earlier analysis and
+transport requirements in prior revisions and SE2 documentation. No
+change to the port's separate roadmap or priorities.
 
 ## J1 — matched native foundation and reusable stages
 
@@ -154,41 +129,11 @@ voice stages demonstrate replay transcription and speak-only playback
 without loading a second GGUF model; compare against the standalone
 voice baseline. Pin the versions and measure limits before proceeding.
 
-## J2 — Agents SE2: separate protocol qualification and experimental consumer
+## J2 — SE2 reserved, deferred
 
-Implement SE2 using the [approved AG-UI 1.0 protocol pin](https://github.com/JJDSNT/aros-agents/blob/main/docs/se2-protocol-pin.md):
-schema/SDK/event subset and conformance files as recorded. Pin changes
-require review. Qualify transport as above before relying on it. Native
-SE1/D2/D3 remain usable without transport. Use bounded JSON parsing,
-SSE framing, UTF-8 assembly, queue backpressure/HOLD/ack, run/thread
-mapping, snapshots and ordered text/tool/lifecycle events; resolve
-interleaving against pinned conformance. Authenticate sessions/runs
-and cancellation/observe requests; authorize each action separately.
-Use the existing approved separate cancel extension (protocol defines
-no cancel request); a connection drop detaches, never means cancelled.
-Define bounded observe/snapshot extension if reconnecting mid-run is
-offered; otherwise recover by explicit query/new run, never claim
-standard stream resumption/durable replay. Test malformed/oversized
-requests, busy/overflow, disconnect and provider errors/unknown effect.
-Map the shared native scoped tool and authorization/interrupt contracts
-into protocol events; validate denial, expiry, idempotent resume and result
-mapping. Raw LLM text and client-supplied tools have no privilege. Native
-capability work required by the product must not wait for transport.
-
-Exit: pinned independent @ag-ui/client 1.0.5 conformance/negative tests
-against actual native AROS endpoint, plus native no-adapter regression.
-This is SE2 interoperability acceptance, distinct from native KITTY
-product acceptance. Once native KITTY and SE2 are available, use a bounded
-experimental KITTY AG-UI client (or test build) to exercise real text,
-state, approval and cancellation interactions, then reuse local voice
-stages where useful. Compare equivalent prompts, turns, backend/model,
-profile and fixture with the native path; record output fidelity, event
-ordering, cancellation, time-to-first-text/audio, latency, memory/CPU,
-transport/serialization overhead and failure recovery. Use isolated runs
-and test-owned actions to avoid duplicates. Record gaps/differences and
-recommend whether to retain the optional adapter; no required production
-AG-UI mode and no delay of the native product solely for this experiment.
-Keep the independent SDK peer qualification mandatory for SE2.
+Not active in this Express. No AG-UI endpoint, client experiment, independent
+protocol test or port qualification work is requested by this delivery.
+Revisit only in a separate future intervention.
 
 ## J3 — KITT repository: direct native KITTY product
 
@@ -198,8 +143,8 @@ Integrate the direct native Agents D2/D3 + SE1 session component behind
 the existing controller. First typed multi-turn: map native session/run
 and operation IDs, incremental UTF-8, state, errors, cancellation and
 quiescence to Zune owner task; test responsiveness and one conversation/model.
-Keep the controller boundary suitable for the J2 experiment without
-introducing a speculative general-purpose framework or transport dependency. Then integrate local reusable
+Keep the controller boundary native and reusable without introducing
+speculative client adapters, frameworks or transport dependencies. Then integrate local reusable
 voice stages from J1: STT transcript submits one agent run; speak only
 the agent reply with bounded segmentation/PCM queues, correlation of UI,
 run/operation and audio generations, correct playback-synchronized
@@ -236,14 +181,10 @@ effect; repeatable voice/wake/cancel and failure recovery on agreed target.
 ## J5 — joint qualification and owner acceptance
 
 Sapience coordinates a single pinned manifest (repo SHAs, native SDK/image,
-port, model checksums/profiles/voices, configuration; package and reproducible
+model checksums/profiles/voices, configuration; package and reproducible
 instructions). On matched hosted x86_64, regress standalone Inference/voice,
-D1–D4/SE1 deterministic and cognitive paths, independent SE2 conformance,
-actual native KITTY end-to-end text/voice/action and independent KITT.
-Use separate qualification profiles/manifests for native product and SE2
-where needed; only the latter requires the networking port. Record the
-KITTY AG-UI experiment as comparison evidence, not a shipping dependency. Include
-negative input/cancel/disconnect, memory pressure, failed load/provider,
+D1–D4/SE1 deterministic and cognitive paths, actual native KITTY end-to-end
+text/voice/action and independent KITT. Include negative input/cancel/detach, memory pressure, failed load/provider,
 bounded queues, repeated open/run/close/restart and resource release.
 Before final run agree measured pass/fail budgets from J0/J1 and KITTY v0:
 time to first text/audio, total turn, interrupt-to-silence, UI progress,
@@ -252,22 +193,18 @@ recognition/quality. Do not invent numerical targets or waive defects to
 meet a schedule. Document actual mic/speaker and duplex evidence, host
 versus native versus architecture-specific results, BE/m68k and other
 unqualified limits. Relevant endianness fixes/byte vectors are required;
-not universal hardware claims. Owner accepts native product and SE2 interoperability as separately
-reported checkpoints, with measured results, explicit disposition of
-limitations and installable matched artifacts for each. A successful
-native product is not evidence of AG-UI, and protocol conformance is not
-evidence of native product robustness. Do not delay the native release
-solely for outstanding SE2 qualification; do not declare SE2 complete
-until independent conformance succeeds.
+not universal hardware claims. Owner accepts the native product with
+measured results, explicit disposition of limitations and installable
+matched artifacts. SE2 is deferred and has no acceptance criterion in
+this intervention.
 
 ## Execution and ownership
 
 J0 precedes start; J1 native foundation precedes J3, then J4 and native
-J5 acceptance. J2 depends on matched native contracts and independently
-scheduled qualified port inputs, not vice versa. The J2 KITTY experiment
-uses the J3 control once both paths are ready. SE2 acceptance and native
-product acceptance are independent within joint coordination. After J0,
-parallelize only independent
+J5 acceptance. J2 is reserved/deferred. Before implementation, the
+development agent reconciles each checkpoint against actual branches,
+accepted evidence and open issues: reuse completed work and implement only
+remaining gaps. After J0, parallelize only independent
 bounded work with pinned interfaces and real ownership. Use one work item
 per implementation increment and existing issue/state trackers, with
 cross-links instead of three competing master trackers. Use shared
