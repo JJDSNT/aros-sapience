@@ -1,5 +1,7 @@
 # Development guidance
 
+For coordinated KITTY Express planning and implementation review, read [the joint roadmap](docs/kitty-express-joint-roadmap.md) and [master roadmap](docs/express-roadmap.md). No new joint implementation before owner acceptance of the J0 prerequisite baseline; preserve independent native libraries and qualify Agents SE2 and real KITTY together. The new plan is a proposal pending owner review.
+
 Respect the project's existing documentation and scope; follow the [AROS SDK workflow](https://github.com/JJDSNT/aros-sdk/blob/main/WORKFLOW.md) when using shared workspaces.
 
 ## Endianness independence (required)
