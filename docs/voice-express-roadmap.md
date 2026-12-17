@@ -10,16 +10,24 @@ remain with their respective repositories.
 
 ## Entry gate and scope
 
-The existing [J0 prerequisite gate](kitty-express-joint-roadmap.md#j0--prerequisites-finish-the-existing-inference-intervention-first)
-remains authoritative and precedes new Voice Express work. Reconcile the
-actual branches, finish the prior Inference commitments (ISSUE-0029,
-ISSUE-0028 / Passarela conventional E7, Passarela BUG-0002, ISSUE-0022
-existing voice increment, ISSUE-0026 and ISSUE-0030), or obtain explicit
-owner-approved dispositions. Pin the accepted SDK/image and reproducible
-builds. No new VE implementation, including Agents integration, until the
-owner accepts J0 and authorizes the joint intervention. Preserve existing
-qualified results and ongoing authorized baseline work; do not restart
-accepted milestones.
+The [joint execution roadmap](kitty-express-joint-roadmap.md) owns the
+sequencing and authorization gates. J0 closes prior Inference commitments;
+its exit triggers **review** of Voice Express, not immediate consumer
+implementation. J1 then stabilizes the required native provider contracts
+in Inference Express. VE1 and VE2, and the Inference-side SDK handoff for
+VE3, are that same J1 provider work, not an additional development cycle
+or duplicate backlog. The [J1 contract-readiness checkpoint](kitty-express-joint-roadmap.md#j1--matched-native-foundation-and-reusable-stages)
+governs the handoff to Agents. Only integrate the corresponding consumer
+once its provider contract has been qualified and accepted; VE3 text
+cognition need not wait for unrelated voice capabilities, but VE4 requires
+both qualified voice and cognitive contracts. Completion of all Inference
+Express features (e.g. OpenAI-compatible serving) is not required. Preserve
+already qualified results and do not restart accepted milestones.
+
+No new joint implementation before J0 and owner start approval. Reconcile
+the actual branches and existing evidence at each handoff. A stable
+provider contract here is a matched, tested, sufficiently settled native
+interface for the approved profile, not an irrevocable public ABI.
 
 Recover the original [VO12/VO13 cooperation proposal of 2026-12-09](https://github.com/JJDSNT/aros-inference/blob/cbd9c2f8d98a8d80214b1e704b2d15b534280267/docs/voice-agents-integration.md)
 and [VO0–VO13 technical roadmap](https://github.com/JJDSNT/aros-inference/blob/main/docs/voice-roadmap.md).
@@ -90,21 +98,23 @@ expunge while independent consumers remain active.
 
 VE identifiers are cross-project coordination checkpoints, not duplicate
 technical milestones. All are planned, not implemented or accepted by this
-record; reconcile actual evidence after J0. VE1–VE3 map to J1; VE4–VE6
-form the reusable foundation and consumer delivery of J3/J4; VE7 is the
-voice qualification component of J5. Existing J4 native authorized-action
-acceptance remains in force. VO11 interoperability and optional VO12
+record; reconcile actual evidence after J0. VE1–VE3 map to J1 (provider
+qualification then matched consumer foundation); VE4–VE5 map to J3; VE6
+spans J3 integration and J4 product hardening; VE7 is the voice component
+of J5. Each is recorded once, with its owning evidence referenced from
+other roadmaps. Existing J4 native authorized-action acceptance remains
+in force. VO11 interoperability and optional VO12
 consumers remain independent; no requirement to complete every optional
 VO experiment to close this bounded Express.
 
 | ID | Deliverable | Lead / dependency | Exit evidence |
 |---|---|---|---|
-| VE1 | Independent reusable voice stages | Inference / J0 | Inventory existing voice-audio, voice-sessions, wake, segmenter and playback. Native replay STT-only and speak-only (supplied external text) without GGUF or Agents; retain complete-turn control and no duplicate implementation. |
+| VE1 | Independent reusable voice stages | Inference / J0 accepted, J1 work authorized | Inventory existing voice-audio, voice-sessions, wake, segmenter and playback. Native replay STT-only and speak-only (supplied external text) without GGUF or Agents; retain complete-turn control and no duplicate implementation. |
 | VE2 | Native voice contract and resource lifecycle | Inference / VE1 | Bounded typed UTF-8/PCM, explicit profiles and compatible model/provider selection, capture/wake/VAD, streaming speech, playback timeline/envelope, cancellation/drain, correct ownership, failure/restart; co-resident memory and contention evidence. Reuse qualified VO1–VO10 capabilities and resolve only required gaps. |
-| VE3 | Matched native cognitive foundation | Agents + Inference / J0, stabilized SDK | Update D3 from its v4 baseline where evidence demands current options (including ChatML parse-special); compare direct/D3 multi-turn fidelity and prefix reuse, UTF-8 pieces, HOLD/ack, sizing, reset, cancellation/quiescence, D1–D4/SE1 regressions. VE1–VE2 and VE3 may proceed independently after J0 if contracts permit. |
-| VE4 | Voice as optional agent perception and actuation (VO12) | Agents + Inference / VE2, VE3 | Deterministic mock, native scoped speech action/stop, replay STT observations and cognitive binding; safe typed payloads and generation/sequence correlation, consent/revocation and authority; standalone voice and no-voice Agents controls. Test independent profiles and bounded contention with a second agent where supported. |
+| VE3 | Matched native cognitive foundation | Inference then Agents / J1 cognitive contract-readiness checkpoint | Inference establishes and qualifies current generation SDK and required options (including ChatML parse-special); only after that handoff, adapt D3 from its v4 baseline where needed. Compare direct/D3 multi-turn fidelity and prefix reuse, UTF-8 pieces, HOLD/ack, sizing, reset, cancellation/quiescence, D1–D4/SE1 regressions. Independent provider foundation work may overlap when safe; no consumer implementation against an unsettled SDK. |
+| VE4 | Voice as optional agent perception and actuation (VO12) | Agents + Inference / VE2 accepted and VE3; J1 voice and cognitive contract handoffs | Deterministic mock, native scoped speech action/stop, replay STT observations and cognitive binding; safe typed payloads and generation/sequence correlation, consent/revocation and authority; standalone voice and no-voice Agents controls. Test independent profiles and bounded contention with a second agent where supported. |
 | VE5 | Reusable native conversational capability | Agents / VE3, VE4; text-only slice can precede VE4 | One bounded dialogue/history per session across text/voice, explicit roles/context, template adapter and resident cognitive session, typed input, run/turn distinction, streaming response and speech coordination, cancellation/rearm, consumption vs playback completion and interruption history. Prove in a minimal native Shell consumer, without duplicating SE1 or requiring voice. |
-| VE6 | KITTY reference consumer | KITT / VE5 | Reconcile main and k3-kitty, preserve KITT and v0, consume native Agents conversational API; typed/replayed/live voice, state/transcript/envelope, preferences, wake/manual/rearm, stop/reset/quit, responsive UI; scoped native authorized action and denial per J4. No independent Voice/Inference conversational orchestration in KITTY. |
+| VE6 | KITTY reference consumer | KITT / VE5 (text-only preparation can use its accepted text slice) | Reconcile main and k3-kitty, retain KITT and v0; J3 integrates typed/replayed voice and correlated states/transcript/envelope. J4 completes required live voice, wake/manual/rearm, stop/reset/quit, responsive UI, failure recovery and scoped native authorized action/denial. Close VE6 once with the J3/J4 evidence. No independent Voice/Inference conversational orchestration in KITTY. |
 | VE7 | Joint qualification (VO13) | Sapience + all owners / VE6, J4 | Matched hosted x86_64 manifest and repeatable independent Shell/KITTY consumption; regress standalone voice/Inference and D1–D4/SE1 without voice. Multi-client resource admission, slow consumer, failure/restart, privacy, bounded memory and queues, correct interruption and effect reporting, performance and packaging review. Owner acceptance with actual unsupported profiles/limitations recorded. |
 
 ## Contract and qualification principles
@@ -153,7 +163,10 @@ from cross-build or host evidence.
 ## Reporting and references
 
 Use existing project issue/current-state trackers; report each VE gate once
-in Sapience with links to the owning evidence. Do not duplicate VO, SE or K
+in Sapience with links to the owning evidence. J checkpoints aggregate that
+same evidence; VE7 and J5 use a single qualification manifest and final
+owner acceptance. Reuse baseline and provider tests unless an integration
+change invalidates them. Do not duplicate VO, SE or K
 backlogs, reopen SE1 without an evidenced defect, or claim qualification
 without executed tests. The independent AG-UI SE2 endpoint/experiment,
 A2UI, A2A, OpenAI-compatible Inference E7 serving, managed Passarela and
