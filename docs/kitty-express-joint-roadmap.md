@@ -11,7 +11,10 @@ this intervention. Keep SE1 accepted, earlier E/VO/K evidence within its
 actual scope, and original milestone numbers. J0, J1, J3, J4 and J5 are
 active planning checkpoints; J2 remains reserved/deferred. Reconcile actual
 development state before work; do not restart accepted work or infer progress
-from this roadmap.
+from this roadmap. The owner-approved [Sapience Voice Express](voice-express-roadmap.md)
+now governs the voice/conversation composition and VE1–VE7 gates. This
+joint plan retains J0, non-voice product obligations, and J5 overall acceptance;
+its previous application-owned composition is superseded, not the evidence.
 
 ## J0 — prerequisites: finish the existing Inference intervention first
 
@@ -52,27 +55,26 @@ store milestones are activated. If baseline stability is inadequate, stop.
 
 ## Architecture and protocol responsibilities
 
+See [Voice Express architecture and ownership](voice-express-roadmap.md#architecture-and-ownership).
+
 ```text
 KITTY native Zune UI + independent KITT visual component
-  -> KITTY reference voice-worker/controller (composition, correlation, interaction policy)
-     -> direct native Agents D2/D3 + SE1
-     -> independent native voice module -> AHI / conventional providers
-                                          -> inference.library (neural voice providers)
-Agents D3 cognition -> inference.library (one language model per run)
+  -> native Agents conversational capability (optional)
+       -> D2/D3 + SE1 -> inference.library (cognition)
+       -> native Voice provider -> independent voice module
+                                   -> AHI / conventional providers
+                                   -> inference.library (neural voice)
 ```
 
-Use direct native APIs and owner-task session handles; one authoritative
-logical dialogue/history and one language model owner. Reuse bounded
-application events/messages and local voice stages. KITTY owns user
-interaction and transcript/prompt presentation; Agents owns run, authority,
-tool mediation and cognitive binding; the existing native voice module owns
-capture/KWS/VAD/STT/TTS/playback and provider/lifecycle coordination;
-Inference owns generic model execution. Formalize this already modular
-implementation according to the [voice boundary](https://github.com/JJDSNT/aros-inference/blob/main/docs/voice-architecture.md#formalized-native-voice-module).
-The [reference conversational voice-worker/controller](https://github.com/JJDSNT/aros-inference/blob/main/docs/voice-architecture.md#reference-composition-and-voice-worker-boundary) is the application-level composition of these modules, not itself the generic voice service. It coordinates sessions, events, transcript-to-run and response-to-speech, cancellation and shutdown; it does not implement model/agent execution or audio mechanisms. Preserve the complete-turn standalone control. Keep the voice module in its current repository for this delivery; no new
-library/ABI or provider expansion required. KITT knows only levels/reset of the represented audio
-stream. No network transport, AG-UI adapter or protocol experiment in this
-delivery.
+Use owner-task native APIs, one dialogue/history and one language-model owner.
+Agents offers reusable conversation/voice coordination; Voice owns acoustic
+streams, STT/TTS, profiles, playback and timing; Inference owns model execution.
+KITTY owns product UI, preferences and explicit user consent, not orchestration
+of the acoustic/cognitive pipeline. Preserve the existing voice-worker as a
+standalone complete-turn reference and extract evidenced seams for VE1–VE5.
+No required new public ABI, daemon, network protocol or new repository.
+Independent voice/Inference clients and agents without voice remain valid.
+KITT receives only correlated own-voice levels/reset and presentation state.
 
 Inference E7a/E7b is a **separate provider-side service roadmap**: expose
 OpenAI-compatible inference APIs above the native library, not a client
@@ -99,7 +101,7 @@ change to the port's separate roadmap or priorities.
 
 ## J1 — matched native foundation and reusable stages
 
-Inference + Agents (KITT v0 as regression). After J0, pin a matched native
+VE1–VE3 in [Voice Express](voice-express-roadmap.md#ve-delivery-checkpoints) are the authoritative technical checkpoints for this foundation. Inference + Agents (KITT v0 as regression). After J0, pin a matched native
 SDK/library/image and representative direct chat fixture with measured
 resource limits. Audit D3's v4 pin and current generation SDK: D3 uses
 plain InfGeneration while the v6 voice worker requests
@@ -140,28 +142,26 @@ Not active in this Express. No AG-UI endpoint, client experiment, independent
 protocol test or port qualification work is requested by this delivery.
 Revisit only in a separate future intervention.
 
-## J3 — KITT repository: direct native KITTY product
+## J3 — reusable native conversation and direct KITTY product
 
-Reconcile main planning and the actual k3-kitty implementation (v0 evidence
-at 8c9941f); preserve KITT visual component, existing messages and baseline.
-Integrate the direct native Agents D2/D3 + SE1 session component behind
-the existing controller. First typed multi-turn: map native session/run
-and operation IDs, incremental UTF-8, state, errors, cancellation and
-quiescence to Zune owner task; test responsiveness and one conversation/model.
-Keep the controller boundary native and reusable without introducing
-speculative client adapters, frameworks or transport dependencies. Then integrate local reusable
-voice stages from J1: STT transcript submits one agent run; speak only
-the agent reply with bounded segmentation/PCM queues, correlation of UI,
-run/operation and audio generations, correct playback-synchronized
-envelope. Start with replay/half-duplex, then actual capture/playback;
-manual mode remains usable when acoustic duplex is unavailable. Test
-reset/quit/cancel during listening, model generation, TTS and playback,
-late event rejection, provider quiescence and shutdown. No UI blocking,
-transport in KITT class, second GGUF owner, or recursive full turn.
+Complete VE4 (agent voice provider) and VE5 (reusable optional conversation)
+using a minimal native Shell client before VE6. Reuse D2/D3 + SE1 rather than
+replicate session/run state. Compose independent acoustic stages and cognition
+in Agents, not in KITTY. The existing reference worker and its results
+inform the migration; preserve v0 and standalone controls.
 
-Exit: real native KITTY typed and replay spoken multi-turn through native
-Agents APIs, actual agent run and correct envelope; standalone v0 and KITT
-regression retained. J3 does not require SE2 or its transport.
+Reconcile main planning and actual k3-kitty implementation (v0 evidence at
+8c9941f); preserve KITT visual component and UI event mapping. KITTY uses the
+native conversational capability for text and voice; it consumes correlated
+UTF-8, state, transcript, envelope and operation events. Preserve responsive
+Zune, one history/model, manual mode, reset/quit and correct bounded
+cancellation. Test replay/half-duplex first; qualify physical routes
+separately. No independent conversation engine or direct STT/LLM/TTS
+coordination in KITTY.
+
+Exit: VE4–VE6 applicable native proof, typed and replay spoken multi-turn,
+correct envelope and reuse demonstrated by the Shell consumer. Full product
+voice and scoped authorized action remain J4; J3 does not require SE2.
 
 ## J4 — robust reference product: voice and authorized action
 
@@ -185,7 +185,7 @@ effect; repeatable voice/wake/cancel and failure recovery on agreed target.
 
 ## J5 — joint qualification and owner acceptance
 
-Sapience coordinates a single pinned manifest (repo SHAs, native SDK/image,
+VE7/VO13 is the voice qualification component of J5, not an additional independent gate. Sapience coordinates a single pinned manifest (repo SHAs, native SDK/image,
 model checksums/profiles/voices, configuration; package and reproducible
 instructions). On matched hosted x86_64, regress standalone Inference/voice,
 D1–D4/SE1 deterministic and cognitive paths, actual native KITTY end-to-end
