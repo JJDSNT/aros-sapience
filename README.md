@@ -97,7 +97,10 @@ Technical context: [Inference routing research](https://github.com/JJDSNT/aros-i
 and [AROS FinOps research roadmap](https://github.com/JJDSNT/aros-finops/blob/main/docs/research-roadmap.md).
 See the [proposed FinOps Express](https://github.com/JJDSNT/aros-finops/blob/main/docs/express-roadmap.md)
 and [Cine Toaster reference case](https://github.com/JJDSNT/aros-finops/blob/main/docs/reference-cine-toaster.md).
-Neither changes current Sapience Express priorities or requires Cine Toaster.
+The [proposed RunPod Express](docs/runpod-express-roadmap.md) provides a concrete
+cross-repository remote/hybrid reference: native invocation, catalog discovery,
+financial admission, billing reconciliation and local/remote autorouting.
+None of these proposals changes current Sapience Express priorities or requires Cine Toaster.
 
 ## Architecture
 
