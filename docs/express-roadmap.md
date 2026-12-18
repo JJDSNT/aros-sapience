@@ -105,3 +105,14 @@ The later owner-approved [libwebsockets port](https://github.com/JJDSNT/aros-web
 ## Independent Flow Express workstream (2026-12-17)
 
 The [joint Flow Express roadmap](https://github.com/JJDSNT/aros-flow/blob/main/docs/express-roadmap.md) is the authoritative FE0–FE5 workstream for Flow and NodeGraph, targeting a native Flow Studio with a headless workflow core and an optional native Inference provider. It maps existing F/NG gates and shares their evidence; no separate Sapience execution cycle. This is not a prerequisite for KITTY/Voice/Agents/Inference Express, does not change J0 or SE sequencing, and remains subject to owner implementation approval.
+
+
+## Proposed RunPod Express — distributed execution reference (2026-12-18)
+
+See [RX0–RX8 joint roadmap](runpod-express-roadmap.md). This separate proposed
+workstream coordinates Inference, Passarela and FinOps with qualified native
+HTTPS and optional Agents/Flow consumers, using real RunPod endpoints and
+billing as an eventual reference. It extends the existing remote research,
+not the conventional or managed local E7/E13 acceptance. No new gate for
+KITTY/Voice/J0/J1/SE or FE, no implementation or paid testing authorization.
+RX8 privileged control-plane lifecycle is a separate follow-on approval.
