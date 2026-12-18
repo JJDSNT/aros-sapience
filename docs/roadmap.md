@@ -21,6 +21,10 @@ This is a coordination document, not authorization to change existing delivery p
 
 Open decisions: stable ABI, shared transport reuse, tensor interchange, graph serialization, persistent store, service identities, platform limits, protocol versions and conformance tests. No new common runtime dependency is mandated.
 
+## Deferred application research — AI Preferences
+
+Evaluate a native Zune/MUI preferences experience for shared AI capability profiles, wake words and vocal identity, using the [AI Preferences proposal](ai-preferences.md) and existing Inference Voice/training milestones. Investigate native Test/Use/Save/Cancel semantics, headless provider contracts, privacy and independent consumers before selecting persistence or packaging. This is not a new Express gate or implementation authorization.
+
 ## Suite release track (proposed)
 
 After component acceptance evidence is available, specify pinned manifests and artifact contracts, qualify integration and compatibility gates, prototype nightly assembly, then qualify installation and stable release promotion. See [release engineering](release-engineering.md), [distribution](distribution.md), [compatibility](compatibility.md) and [integration testing](integration-testing.md). Flow and NodeGraph design foundations are published; implementation is not claimed. This track does not change component roadmaps.
