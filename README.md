@@ -37,9 +37,16 @@ flowchart TD
     I <-->|"Quotes, budget reservations, usage and settlement"| F["FinOps: economic governance"]
     I -->|"Select eligible target"| L["Local CPU / GPU"]
     I -->|"Authorized remote execution"| R["Remote providers / self-hosted services"]
-    A -->|"Goal, workflow and outcome attribution"| F
+    A <-->|"Direct project/activity budget, delegation, outcome attribution"| F
     P <-->|"Offer references and lifecycle recommendations"| F
 ```
+
+Agents and Flow can consult the economic authority directly, independently
+of Inference, for goal/workflow budget availability, scoped reservations,
+delegation and reporting. Financial context follows authorized downstream
+operations without double-reserving the same exposure. Projects and
+activities are the primary work-cost objects; optional BU/cost center and
+application-defined deliverables are orthogonal attribution dimensions.
 
 1. **Discover:** Passarela resolves models, local artifacts and available
    execution-offer references, or the caller supplies explicit candidates.
@@ -88,6 +95,9 @@ underlying multi-modal architecture.
 Technical context: [Inference routing research](https://github.com/JJDSNT/aros-inference/blob/main/docs/inference-routing-research.md),
 [Passarela economic catalog](https://github.com/JJDSNT/aros-modelhub/blob/main/docs/research/finops-model-catalog.md),
 and [AROS FinOps research roadmap](https://github.com/JJDSNT/aros-finops/blob/main/docs/research-roadmap.md).
+See the [proposed FinOps Express](https://github.com/JJDSNT/aros-finops/blob/main/docs/express-roadmap.md)
+and [Cine Toaster reference case](https://github.com/JJDSNT/aros-finops/blob/main/docs/reference-cine-toaster.md).
+Neither changes current Sapience Express priorities or requires Cine Toaster.
 
 ## Architecture
 
