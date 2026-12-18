@@ -20,6 +20,7 @@ Inference and Agents are the adopted pillar names, aligned with aros-inference a
 Native applications may use any library independently. Optional adapters translate native contracts to external protocols. AROS may consume and provide services; execution may be local, remote or hybrid. Native IPC does not require HTTP or JSON.
 
 - [Architecture and boundaries](docs/architecture.md)
+- [Native AI Preferences (research proposal)](docs/ai-preferences.md)
 - [Interoperability and standards](docs/interoperability.md)
 - [Security and lifecycle](docs/security.md)
 - [Roadmap and evidence](docs/roadmap.md)
