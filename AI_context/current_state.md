@@ -7,3 +7,12 @@ Read README, docs/backlog.md, docs/traceability.md and docs/adr/README.md before
 ## Update — 2026-12-10
 
 Flow and NodeGraph documentation foundations are published in their independent repositories. Sapience now documents release engineering, distribution, compatibility and integration testing (S23–S25). The earlier Flow specification next step is superseded by its own documented roadmap. Global planning is considered sufficient; continue component work independently when authorized. No pipeline, packaging, renames or runtime implementation authorized here. Future release research: GitHub Actions triggers, pinned artifacts, signing/attestation, SBOM, reproducibility and native AROS installation. Reconcile existing acceptance evidence before claiming supported combinations.
+
+
+2026-12-18 — Owner proposed a concrete RunPod reference to validate the
+Inference/Passarela/FinOps distributed architecture. [RunPod Express RX0–RX8](../docs/runpod-express-roadmap.md)
+records native explicit invocation, discovery, economic authorization,
+actual billing and hybrid routing gates with separately authorized
+control-plane extension. Source-reviewed provider endpoints and billing
+only; no account access, implementation, spending, provisioning or test.
+Preserve all existing KITTY/Voice/Flow and local Express priorities.
