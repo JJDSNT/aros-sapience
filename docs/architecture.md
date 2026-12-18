@@ -10,6 +10,10 @@ Flow owns explicit graph execution, typed data ports, control transitions, sched
 
 MCP owns protocol endpoints, transports and capability providers. It does not own model execution or agent policy. Native tools need not traverse MCP.
 
+## Native AI Preferences (candidate)
+
+A future native preferences editor may configure reusable voice and other AI capability profiles, guide explicitly consented enrollment and preview, and select existing providers/models without duplicating their runtimes or catalogs. See [AI Preferences proposal](ai-preferences.md). It is an optional application, not an additional core pillar or mandatory service; preserve native independent providers, KITTY preferences, and open persistence/packaging decisions. No change to Express priorities.
+
 ## Distributed execution
 
 Each component may expose optional services and consume remote equivalents. AROS is both consumer and provider. RunPod is infrastructure: model endpoints belong to Inference adapters, ComfyUI jobs to Flow adapters. Remote agents use Agents; remote tools use MCP. No mandatory central broker or sapience.library.
